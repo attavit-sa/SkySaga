@@ -2,6 +2,10 @@
 
 This is my unofficial server and client build for SkySaga: Infinite Isles. I’ve stopped maintaining it. If you’d like to pick up where I left off, the four areas below are where I’d start.
 
+**Known limitations.** The UI is incomplete. I haven’t finished fixing the Friends or Guild systems. Their menus may appear even when the underlying features don’t work.
+
+[Login and hosting](#login-and-hosting) · [Debug menu and ranks](#debug-menu-and-player-ranks) · [Settings](#settings) · [Development issues](#problems-i-ran-into-during-development)
+
 ## What still needs testing
 
 **I haven’t verified drop rates, combat stats or world generation against the original Alpha 10. I also haven’t tested the new tools in-game.**
@@ -13,6 +17,36 @@ This is my unofficial server and client build for SkySaga: Infinite Isles. I’v
 | World generation | Compare fresh islands with original Alpha 10 footage or maps. Check terrain, biome boundaries, caves, roads, settlements, dungeon layouts and spawn locations. Some layouts were reconstructed. |
 | Added tools | Test each tool on a disposable world. Check permissions, targeting and whether edits survive a save and reload. |
 
+## Login and hosting
+
+**There’s no separate sign-up page. Each server has its own accounts and character saves.** The first person to sign in successfully with an available User ID sets its password on that server. For example, claiming `River` on one server still leaves it available on another.
+
+1. **Hosting on your PC?** Start `SkySaga Server.exe` and choose **Join Local Host** in the server panel. The first local owner login sets the Owner ID and password. Joining first as a guest doesn’t make you the owner.
+2. **Joining someone else?** Open `SkySaga Client.exe`. If prompted, enter a User ID and password and choose **Save account**. This stores a default login on your PC. The server only reserves the name when you connect.
+3. Choose **Add Server**, enter the host’s current room code or address, check the login and select **Join & Play**. Use the same ID and password when you return. A new room code after a restart doesn’t create a new account.
+
+For account changes or a forgotten password, contact **that server’s admin**. There’s no self-service password reset. **Delete account erases the character save and releases the name.** It won’t recover progress. Back up the server before making account changes.
+
+## Debug menu and player ranks
+
+Once you’re in a world, press `\` (backslash) to toggle the **Debug Tool**. Try it on a test world first. The server checks your rank for each action.
+
+| Goal | Where to go |
+| --- | --- |
+| Check permissions | Open **Ranks** to see what each rank can do. |
+| Promote a player | In **Players**, select the player, choose a rank and click **Set rank**. Both the player’s current rank and the new rank must be below yours. |
+| Give items | In **Cheats**, choose an item and quantity, check the recipient, then click **Give items**. Choose yourself or an online player below your rank. |
+| Test progression | Use **Wallet** to adjust currency, **Recipes** to test unlocks and **Time** to change the world clock. |
+| Get unstuck | Open **Tools** and try **Unstuck** or return to the island spawn. |
+
+Ranks run from **Guest → Citizen → Member → VIP → Mod → Admin → Super Admin → Owner**. Giving items and assigning ranks require Admin or higher. For example, an Owner can make a player an Admin. An Admin can promote a Member to Mod.
+
+## Settings
+
+- **In-game Options → Graphics** includes resolution, Windowed / Borderless / Fullscreen, quality, VSync, frame lock, UI scale and render scale. UI scale changes the size of menus. Render scale changes the resolution of the 3D scene.
+- **Server setup** controls the server name, player limit (2–16), guest building at Home, RAM and CPU limits, and process priority. Save and restart the server to apply these changes. Leave enough RAM for all active worlds.
+- **Saves** includes automatic backups. Set how often to take a backup and how many to keep.
+
 ## What I worked on
 
 - **Multiplayer and saves.** Separate server and client launchers, local hosting, room codes, player accounts, island permissions and backups.
@@ -20,6 +54,16 @@ This is my unofficial server and client build for SkySaga: Infinite Isles. I’v
 - **Items and combat.** Mining, crafting materials, inventory sorting, hand and loadout controls, armor, stamina and creature behavior.
 - **Quests and progression.** Quest tracking and turn-ins, daily activities, Mastery paths, Expert quests and Atlas access to reconstructed Arctic, Desert, Forest and Jungle endgame dungeons with bosses and Master chests.
 - **In-game tools.** Edit Wand, Voxel Brush, Inspector Lens, Command Slate, Teleport, Summoner, Fork Rod and Gimbal Orb.
+
+## Problems I ran into during development
+
+These issues surfaced in development tests. The fixes passed targeted checks. Each one still needs an in-game check.
+
+| Problem | What changed | How to check it in-game |
+| --- | --- | --- |
+| Moving a stack between bag types could leave the displayed slot out of sync with the save. | Cross-bag moves now use the Survival transfer rules. | Move loot, sort the bag, reconnect and check the item’s location and count. |
+| Removing armor that raised maximum HP could leave the health display out of date. | The server now adjusts HP and sends updated health and equipment data. | Remove a health-boosting piece while at full HP and compare the health bar before and after reconnecting. |
+| A quest could be turned in without talking to the intended NPC. | The server now checks the active conversation, NPC and distance. | Try turning in a quest away from the NPC, then talk to the right NPC and try again. |
 
 ## What was checked
 
