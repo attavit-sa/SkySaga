@@ -8,7 +8,7 @@ This is my unofficial server and client build for SkySaga: Infinite Isles. I’v
 
 **Known limitations.** The UI is incomplete. I haven’t finished fixing the Friends or Guild systems. Their menus may appear even when the underlying features don’t work.
 
-[Debug menu and ranks](#debug-menu-and-player-ranks) · [Settings](#settings) · [Development issues](#problems-i-ran-into-during-development)
+[Debug menu and ranks](#debug-menu-and-player-ranks) · [Build Contest](#build-contest-and-the-builder-hub) · [Game modes](#game-modes) · [Settings](#settings) · [Development issues](#problems-i-ran-into-during-development) · [Discord](#contact)
 
 ## What still needs testing
 
@@ -49,6 +49,33 @@ Once you’re in a world, press `\` (backslash) to toggle the **Debug Tool**. Tr
 
 Ranks run from **Guest → Citizen → Member → VIP → Mod → Admin → Super Admin → Owner**. Giving items and assigning ranks require Admin or higher. For example, an Owner can make a player an Admin. An Admin can promote a Member to Mod.
 
+## Build Contest and the Builder Hub
+
+I repurposed **Build Contest** as a shared workspace for making maps. The idea is to open a common base map, use it as a **Builder Hub**, and ask an external AI assistant to help lay out a new island or town.
+
+1. Press **N** to open the Atlas, choose **Build Contest / Builder**, then select **Visit** on an available island or community template.
+2. **Mod and higher** enter shared templates in Creative and can edit them. Lower ranks can visit in Survival. If the list is empty, ask the host to prepare a template. A fresh server may have none.
+3. Work on a separate copy. Check paths, spawn points and doors, then save and reopen the map before using it as the starting point for another world.
+
+**Example request for an AI assistant with local map tools**
+
+> Open a working copy of the shared community map. Keep the spawn and portals in place. Build a small market square with paths to the workshop and the portal, then check that every entrance is reachable. Save it as a new template and leave the original untouched.
+
+The AI assistant runs outside the game. It needs access to the map and compatible editing tools. The game ZIP does not include the standalone PCG Studio or the WorldEdit helper script.
+
+## Game modes
+
+Press `\` (backslash) and open **Tools → Game mode**. The server shows the modes available for your rank and current map. Press **I** to open the active mode’s inventory.
+
+| Mode | When to use it | Access and limits |
+| --- | --- | --- |
+| **Survival** | Explore, fight, craft, collect loot and complete quests. | The default for normal play. You use the items you own. |
+| **Builder** | Fly while building with materials you already have. | Member or higher on personal islands, subject to edit permissions. On guild islands, Shipwright or higher is also required and materials come from guild storage. |
+| **Creative** | Fly and design with an unlimited building palette. | Mod or higher on shared Build Contest maps. Blueprint Studio requires Citizen or higher and uses Creative automatically. You can’t drop items or collect loot. |
+| **God** | Inspect a world or test combat with flight, invulnerability and unlimited stamina. | Admin or higher on maps that allow it. Hits still use normal damage. You can’t damage players or collect loot. |
+
+On a **Build Contest** map, look for **Creative** in the mode picker. **Builder** is for personal and eligible guild islands.
+
 ## Settings
 
 - **In-game Options → Graphics** includes resolution, Windowed / Borderless / Fullscreen, quality, VSync, frame lock, UI scale and render scale. UI scale changes the size of menus. Render scale changes the resolution of the 3D scene.
@@ -78,6 +105,10 @@ These issues surfaced in development tests. The fixes passed targeted checks. Ea
 The original portable build passed a local extraction test. All 1,452 files matched their checksums. In a local test, the server created a new world, a test client registered an owner account over localhost, and the server saved and shut down normally. This test stopped before launching the game and did not cover online multiplayer.
 
 Separate server tests covered selected quest, boss and reward flows. A successful reward claim tells us the item can be awarded. It tells us nothing about how often it should drop.
+
+## Contact
+
+If you’re working on SkySaga or want to ask about this build, you can reach me on Discord at **`nladant`** (NlaDant).
 
 ## Credits and license
 
