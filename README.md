@@ -120,7 +120,7 @@ Separate server tests covered selected quest, boss and reward flows. A successfu
 
 ## Contact
 
-If you’re working on SkySaga or want to ask about this build, you can reach me on Discord at **`nladant`** (NlaDant).
+If you’re working on SkySaga or want to ask about this build, you can reach me on Discord at [**`nladant`** (NlaDant)](https://discord.com/users/234727696096034816). My Discord user ID is `234727696096034816`.
 
 ## Credits and license
 
