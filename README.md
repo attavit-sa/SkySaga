@@ -1,10 +1,14 @@
 # SkySaga Alpha 10 · Build 36731
 
+**[Download SkySaga Alpha 10 for Windows x64 (ZIP)](https://drive.google.com/file/d/1tUg3jtK4JMShnsBnslgt7_X1B2iDqOQc/view?usp=sharing)** · Google Drive · [Login and hosting](#login-and-hosting)
+
+Extract the entire ZIP into a new folder. Keep your existing saves separate. If you see `Installer.exe`, open it and follow `GUIDE.txt`. Otherwise, use `SkySaga Server.exe` to host or `SkySaga Client.exe` to join a friend.
+
 This is my unofficial server and client build for SkySaga: Infinite Isles. I’ve stopped maintaining it. If you’d like to pick up where I left off, the four areas below are where I’d start.
 
 **Known limitations.** The UI is incomplete. I haven’t finished fixing the Friends or Guild systems. Their menus may appear even when the underlying features don’t work.
 
-[Login and hosting](#login-and-hosting) · [Debug menu and ranks](#debug-menu-and-player-ranks) · [Settings](#settings) · [Development issues](#problems-i-ran-into-during-development)
+[Debug menu and ranks](#debug-menu-and-player-ranks) · [Settings](#settings) · [Development issues](#problems-i-ran-into-during-development)
 
 ## What still needs testing
 
@@ -20,6 +24,10 @@ This is my unofficial server and client build for SkySaga: Infinite Isles. I’v
 ## Login and hosting
 
 **There’s no separate sign-up page. Each server has its own accounts and character saves.** The first person to sign in successfully with an available User ID sets its password on that server. For example, claiming `River` on one server still leaves it available on another.
+
+If the client opens directly to **Multiplayer**, select **localhost** for your own server or add the host’s room code for a friend’s server. Choose **Join Server** and enter your login.
+
+If you see **Join & Play**, follow these steps.
 
 1. **Hosting on your PC?** Start `SkySaga Server.exe` and choose **Join Local Host** in the server panel. The first local owner login sets the Owner ID and password. Joining first as a guest doesn’t make you the owner.
 2. **Joining someone else?** Open `SkySaga Client.exe`. If prompted, enter a User ID and password and choose **Save account**. This stores a default login on your PC. The server only reserves the name when you connect.
@@ -67,7 +75,7 @@ These issues surfaced in development tests. The fixes passed targeted checks. Ea
 
 ## What was checked
 
-The clean ZIP was extracted and all 1,452 files matched their checksums. In a local test, the server created a new world, a test client registered an owner account over localhost, and the server saved and shut down normally. This test stopped before launching the game and did not cover online multiplayer.
+The original portable build passed a local extraction test. All 1,452 files matched their checksums. In a local test, the server created a new world, a test client registered an owner account over localhost, and the server saved and shut down normally. This test stopped before launching the game and did not cover online multiplayer.
 
 Separate server tests covered selected quest, boss and reward flows. A successful reward claim tells us the item can be awarded. It tells us nothing about how often it should drop.
 
