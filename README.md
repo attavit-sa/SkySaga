@@ -4,6 +4,10 @@
 
 Extract the entire ZIP into a new folder. Keep your existing saves separate. If you see `Installer.exe`, open it and follow `GUIDE.txt`. Otherwise, use `SkySaga Server.exe` to host or `SkySaga Client.exe` to join a friend.
 
+**[Download Creator Tools for build 36731 (ZIP)](https://github.com/attavit-sa/SkySaga/raw/refs/heads/main/SkySaga-Creator-Tools-36731.zip)** · [How to use all three tools with AI](CREATOR-TOOLS.md) · [SHA-256](SkySaga-Creator-Tools-36731.zip.sha256)
+
+Extract `SkySaga-Creator-Tools` next to `SkySaga Server.exe` in a test copy of the game. The tools use the included Windows runtime. If you want a new server with Builder Hub templates, run `BuildTemplates.cmd install` **before the first server start**. It refuses to overwrite existing saves.
+
 This is my unofficial server and client build for SkySaga: Infinite Isles. I’ve stopped maintaining it. If you’d like to pick up where I left off, the four areas below are where I’d start.
 
 **Known limitations.** The UI is incomplete. I haven’t finished fixing the Friends or Guild systems. Their menus may appear even when the underlying features don’t work.
@@ -57,11 +61,19 @@ I repurposed **Build Contest** as a shared workspace for making maps. The idea i
 2. **Mod and higher** enter shared templates in Creative and can edit them. Lower ranks can visit in Survival. If the list is empty, ask the host to prepare a template. A fresh server may have none.
 3. Work on a separate copy. Check paths, spawn points and doors, then save and reopen the map before using it as the starting point for another world.
 
-**Example request for an AI assistant with local map tools**
+### Creator Tools and AI
 
-> Open a working copy of the shared community map. Keep the spawn and portals in place. Build a small market square with paths to the workshop and the portal, then check that every entrance is reachable. Save it as a new template and leave the original untouched.
+| Tool | First thing to try |
+| --- | --- |
+| PCG Studio | Open a Verdant Cloister room, click **AI** and copy the selected room's brief into your coding assistant. |
+| WorldEdit AI | Run `.\WorldEdit.cmd -List` on the host PC. Verify the world ID before asking for a preview. |
+| BuildTemplates | Run `.\BuildTemplates.cmd generate` to preview 16 islands and a Community Hub without installing them. |
 
-The AI assistant runs outside the game. It needs access to the map and compatible editing tools. The game ZIP does not include the standalone PCG Studio or the WorldEdit helper script.
+**Example prompt for a local AI assistant**
+
+> Read the Creator Tools guide. On the test world I identify, inspect the spawn and portal routes. Suggest a market layout and show the proposed coordinates and block count. Wait for approval before applying any edits.
+
+The assistant runs outside the game. See the [step-by-step guide and example prompts](CREATOR-TOOLS.md) for setup, commands and test coverage. In-game behavior still needs testing.
 
 ## Game modes
 
